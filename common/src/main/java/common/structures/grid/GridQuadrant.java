@@ -1,4 +1,4 @@
-package common.grid;
+package common.structures.grid;
 
 public enum GridQuadrant
 {

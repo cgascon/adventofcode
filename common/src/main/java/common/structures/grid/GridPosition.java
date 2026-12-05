@@ -1,4 +1,4 @@
-package common.grid;
+package common.structures.grid;
 
 import com.google.common.base.Preconditions;
 
