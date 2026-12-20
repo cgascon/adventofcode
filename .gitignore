@@ -47,5 +47,4 @@ out/
 .DS_Store
 Thumbs.db
 Desktop.ini
-/common/target/test-classes/*
 

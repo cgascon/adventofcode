@@ -1,45 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>gascon.charles</groupId>
-    <artifactId>adventofcode.common</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <parent>
+        <groupId>gascon.charles</groupId>
+        <artifactId>adventofcode</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
 
-    <repositories>
-        <repository>
-            <id>github</id>
-            <url>https://maven.pkg.github.com/cgascon/java-toolkit</url>
-            <releases>
-                <updatePolicy>always</updatePolicy>
-            </releases>
-        </repository>
-    </repositories>
+    <artifactId>common</artifactId>
 
-
-    <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
-        <toolkit.version>0.1.1</toolkit.version>
-
-        <junit.version>6.1.3</junit.version>
-    </properties>
     <dependencies>
+        <dependency>
+            <groupId>gascon.charles</groupId>
+            <artifactId>java-toolkit</artifactId>
+            <version>${toolkit.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>gascon.charles</groupId>
-            <artifactId>java-toolkit</artifactId>
-            <version>${toolkit.version}</version>
-        </dependency>
     </dependencies>
+
 </project>
