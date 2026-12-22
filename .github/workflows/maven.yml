@@ -9,6 +9,9 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  statuses: write
+  pull-requests: write
 
 jobs:
   build:
@@ -35,3 +38,20 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress clean verify
         env:
           PACKAGES_READ_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+
+      - name: Upload JaCoCo report
+        uses: actions/upload-artifact@v6
+        with:
+          name: jacoco-report
+          path: coverage/target/site/jacoco-aggregate/
+          retention-days: 30
+
+      - name: Report coverage
+        uses: getsentry/coverage-action@0.3.8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          files: coverage/target/site/jacoco-aggregate/jacoco.xml
+          junit-xml-pattern: '**/target/surefire-reports/TEST-*.xml'
+          coverage-format: jacoco
+          fail-ci-if-error: true
+          post-pr-comment: true
